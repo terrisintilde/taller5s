@@ -1,12 +1,13 @@
 {
+  "id": "./app.html",
   "name": "Taller 5S",
   "short_name": "Taller 5S",
   "lang": "es-PE",
-  "start_url": "./?abrir=1",
+  "start_url": "./app.html",
   "scope": "./",
-  "display": "browser",
+  "display": "standalone",
   "background_color": "#073471",
-  "theme_color": "#073471",
+  "theme_color": "#0D1530",
   "icons": [
     {
       "src": "icono.png",
