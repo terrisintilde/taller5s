@@ -2,12 +2,13 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>var IOS=/iPhone|iPad|iPod/i.test(navigator.userAgent);if(IOS)document.querySelector("meta[name=viewport]").content+=", viewport-fit=cover";</script>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0D1530">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Taller 5S">
 <title>Taller 5S</title>
 <link rel="icon" type="image/png" sizes="256x256" href="icono.png">
@@ -15,12 +16,27 @@
 <link rel="manifest" href="manifest.json">
 <style>
   html, body { margin: 0; height: 100%; background: #0D1530; overflow: hidden; }
+  #sonda { position: absolute; width: 0; height: env(safe-area-inset-top, 0px); visibility: hidden; }
   img { position: fixed; left: 50%; top: 42%; width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 22px; }
-  iframe { position: fixed; left: 0; top: env(safe-area-inset-top, 0px); width: 100%; height: calc(100% - env(safe-area-inset-top, 0px)); border: 0; }
+  iframe { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border: 0; }
 </style>
 </head>
 <body>
 <img src="icono.png" alt="">
-<iframe title="Taller 5S" src="https://script.google.com/macros/s/AKfycbzQFXcylS3vo1cXEfjYw7N-Sr6MnILoMN0BFyY2caPJ5lM6YWPp4BNK6nHwZfbsUDph/exec" allow="camera; microphone; clipboard-write; fullscreen; web-share"></iframe>
+<div id="sonda"></div>
+<iframe id="marco" title="Taller 5S" src="https://script.google.com/macros/s/AKfycbzQFXcylS3vo1cXEfjYw7N-Sr6MnILoMN0BFyY2caPJ5lM6YWPp4BNK6nHwZfbsUDph/exec" allow="camera; microphone; clipboard-write; fullscreen"></iframe>
+<script>
+  // En iPhone, abierta desde el ícono, la página mide menos que la pantalla y deja un hueco abajo: se usa el alto real.
+  // La app ya deja libre el espacio de la cámara y de la raya de inicio, por eso aquí no se descuenta nada.
+  function medir() {
+    if (!IOS || !navigator.standalone) return;
+    var arriba = document.getElementById('sonda').offsetHeight, alto = window.innerHeight;
+    if (arriba > 0 && window.innerHeight > window.innerWidth) alto = Math.max(alto, screen.height);
+    document.documentElement.style.height = document.body.style.height = document.getElementById('marco').style.height = alto + 'px';
+    window.scrollTo(0, 0);
+  }
+  medir(); addEventListener('load', medir); addEventListener('resize', medir); addEventListener('orientationchange', function () { setTimeout(medir, 350); });
+  setTimeout(medir, 300); setTimeout(medir, 1200);
+</script>
 </body>
 </html>
